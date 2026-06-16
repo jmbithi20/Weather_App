@@ -2,7 +2,7 @@ services:
   - type: web
     name: weather-intelligence-dashboard-api
     env: python
-    rootDir: backend
+    rootDir: weather-intelligence-dashboard/backend
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
     startCommand: gunicorn config.wsgi:application

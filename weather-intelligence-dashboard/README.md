@@ -150,7 +150,7 @@ The frontend will run at `http://localhost:5173`.
 ### Render Backend
 
 1. Create a new Render Web Service from the repository.
-2. Set the root directory to `backend`.
+2. Set the root directory to `weather-intelligence-dashboard/backend`.
 3. Use build command:
 
 ```bash
