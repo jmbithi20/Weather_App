@@ -76,6 +76,9 @@ DJANGO_SECRET_KEY=replace-with-a-secure-secret-key
 DJANGO_DEBUG=True
 DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
 CORS_ALLOWED_ORIGINS=http://localhost:5173
+CSRF_TRUSTED_ORIGINS=http://localhost:5173
+DATABASE_URL=
+DJANGO_SECURE_SSL_REDIRECT=False
 WEATHER_API_KEY=your-weather-api-key
 WEATHER_BASE_URL=https://api.weatherapi.com/v1
 REQUEST_TIMEOUT_SECONDS=8
@@ -151,7 +154,7 @@ The frontend will run at `http://localhost:5173`.
 3. Use build command:
 
 ```bash
-pip install -r requirements.txt && python manage.py collectstatic --noinput
+pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
 ```
 
 4. Use start command:
@@ -166,10 +169,13 @@ gunicorn config.wsgi:application
 - `DJANGO_DEBUG=False`
 - `DJANGO_ALLOWED_HOSTS=<your-render-host>`
 - `CORS_ALLOWED_ORIGINS=<your-frontend-url>`
+- `CSRF_TRUSTED_ORIGINS=<your-frontend-url>`
+- `DATABASE_URL=<your-production-database-url>`
+- `DJANGO_SECURE_SSL_REDIRECT=True`
 - `WEATHER_API_KEY`
 - `WEATHER_BASE_URL=https://api.weatherapi.com/v1`
 
-The included `render.yaml` can also be used for Render Blueprint deployment.
+The included `render.yaml` can also be used for Render Blueprint deployment. It creates a Render web service, provisions a free Postgres database, collects static files, runs migrations, and exposes `/api/health` for health checks.
 
 ### Netlify Frontend
 
@@ -192,6 +198,12 @@ dist
 - `VITE_API_BASE_URL=https://your-render-api.onrender.com/api`
 
 The included `frontend/netlify.toml` handles SPA redirects.
+
+After the backend is deployed, also set:
+
+- `DJANGO_ALLOWED_HOSTS` to your backend host, for example `weather-intelligence-dashboard-api.onrender.com`
+- `CORS_ALLOWED_ORIGINS` to your frontend URL, for example `https://your-site.netlify.app`
+- `CSRF_TRUSTED_ORIGINS` to the same frontend URL
 
 ### Vercel Frontend
 
